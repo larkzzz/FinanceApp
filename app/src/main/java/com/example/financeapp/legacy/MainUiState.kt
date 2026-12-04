@@ -13,26 +13,26 @@ internal enum class TransactionType {
 }
 
 internal data class Transaction(
-    val type: TransactionType,
     val amount: Int,
+    val type: TransactionType,
 )
 
 internal sealed interface MainUiEvent {
-    data class TransactionCreated(val transaction: Transaction) : MainUiEvent
+    data class AddTransaction(val transaction: Transaction) : MainUiEvent
 }
 
 internal fun reduce(state: MainUiState, event: MainUiEvent): MainUiState = when (event) {
-    is MainUiEvent.TransactionCreated -> {
+    is MainUiEvent.AddTransaction -> {
         val transaction = event.transaction
-        require(transaction.amount > 0) { "Сумма должна быть положительной" }
+        require(transaction.amount > 0) { "Transaction amount must be positive" }
 
-        val delta = when (transaction.type) {
+        val balanceChange = when (transaction.type) {
             TransactionType.INCOME -> transaction.amount
             TransactionType.EXPENSE -> -transaction.amount
         }
 
         state.copy(
-            balance = state.balance + delta,
+            balance = state.balance + balanceChange,
             transactionCount = state.transactionCount + 1,
         )
     }

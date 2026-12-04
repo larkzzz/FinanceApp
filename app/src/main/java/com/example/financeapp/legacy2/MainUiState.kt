@@ -1,18 +1,7 @@
-package com.example.financeapp
+package com.example.financeapp.legacy2
 
-internal enum class TransactionType { INCOME, EXPENSE }
-
-internal enum class TransactionError {
-    INVALID_INPUT,
-    AMOUNT_TOO_LARGE,
-    DATABASE_ERROR,
-}
-
-internal data class Transaction(
-    val amount: Int,
-    val type: TransactionType,
-    val description: String,
-)
+import com.example.financeapp.Transaction
+import com.example.financeapp.TransactionType
 
 internal data class MainUiState(
     val amount: String = "",
@@ -27,16 +16,13 @@ internal data class MainUiState(
     val isDatabaseReady: Boolean = false,
 )
 
+internal enum class TransactionError { INVALID_INPUT, AMOUNT_TOO_LARGE, DATABASE_ERROR }
+
 internal sealed interface MainUiEvent {
     data class AmountChanged(val value: String) : MainUiEvent
-
     data class DescriptionChanged(val value: String) : MainUiEvent
-
     data class TypeChanged(val type: TransactionType) : MainUiEvent
-
     data class AddTransaction(val transaction: Transaction) : MainUiEvent
-
     data object InvalidTransaction : MainUiEvent
-
     data object AmountTooLarge : MainUiEvent
 }

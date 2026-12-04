@@ -1,5 +1,8 @@
 package com.example.financeapp.legacy
 
+import com.example.financeapp.FinanceAppTheme
+import com.example.financeapp.R
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
@@ -21,11 +24,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.financeapp.FinanceAppTheme
-import com.example.financeapp.R
 
-private const val INCOME_AMOUNT = 500
-private const val EXPENSE_AMOUNT = 250
+private const val DEMO_INCOME_AMOUNT = 500
+private const val DEMO_EXPENSE_AMOUNT = 250
 
 @Composable
 @Suppress("FunctionNaming")
@@ -58,11 +59,10 @@ internal fun FinanceAppScreen() {
             Button(
                 onClick = {
                     val transaction = Transaction(
+                        amount = DEMO_INCOME_AMOUNT,
                         type = TransactionType.INCOME,
-                        amount = INCOME_AMOUNT,
                     )
-                    val event = MainUiEvent.TransactionCreated(transaction)
-                    state = reduce(state, event)
+                    state = reduce(state, MainUiEvent.AddTransaction(transaction))
                 },
             ) {
                 Text(text = stringResource(R.string.add_income_button))
@@ -70,11 +70,10 @@ internal fun FinanceAppScreen() {
             Button(
                 onClick = {
                     val transaction = Transaction(
+                        amount = DEMO_EXPENSE_AMOUNT,
                         type = TransactionType.EXPENSE,
-                        amount = EXPENSE_AMOUNT,
                     )
-                    val event = MainUiEvent.TransactionCreated(transaction)
-                    state = reduce(state, event)
+                    state = reduce(state, MainUiEvent.AddTransaction(transaction))
                 },
             ) {
                 Text(text = stringResource(R.string.add_expense_button))
