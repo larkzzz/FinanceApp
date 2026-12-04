@@ -1,16 +1,24 @@
-package com.example.financeapp
+package com.example.financeapp.data
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
+import com.example.financeapp.domain.Transaction
+import com.example.financeapp.domain.TransactionType
 
 @Entity(tableName = "transactions")
 internal data class TransactionEntity(
-    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    @PrimaryKey(autoGenerate = true)
+    val id: Long = 0,
     val amount: Int,
     val type: TransactionType,
     val description: String,
 ) {
-    fun toTransaction(): Transaction = Transaction(amount = amount, type = type, description = description)
+    fun toTransaction(): Transaction = Transaction(
+        id = id,
+        amount = amount,
+        type = type,
+        description = description,
+    )
 
     companion object {
         fun fromTransaction(transaction: Transaction): TransactionEntity = TransactionEntity(
